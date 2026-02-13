@@ -1,0 +1,72 @@
+<%- include("partials/header") %>
+
+<div class="container mt-5">
+
+  <div class="text-center mb-5">
+    <h1 class="fw-bold blog-title">Blogster</h1>
+    <p class="blog-subtitle">Thoughts, stories & ideas</p>
+  </div>
+
+  <div class="row">
+    <!-- POSTS -->
+    <div class="col-md-8">
+
+      <% if (posts.length === 0) { %>
+        <p class="text-muted">No posts yet.</p>
+      <% } %>
+
+      <% posts.forEach(post => { %>
+        <div class="card mb-4">
+          <div class="card-body">
+            <h2 class="card-title"><%= post.title %></h2>
+            <p class="card-text"><%= post.content %></p>
+
+            <a href="/edit/<%= post.id %>" class="btn btn-sm btn-primary">Edit</a>
+
+            <form action="/delete/<%= post.id %>" method="POST" class="d-inline">
+              <button class="btn btn-sm btn-danger">Delete</button>
+            </form>
+          </div>
+        </div>
+      <% }) %>
+
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="card mb-4 sidebar-card">
+  <div class="card-body">
+    <h5 class="card-title">About This Blog</h5>
+    <p class="card-text">
+      A personal space where I share thoughts, ideas, and things I’m learning
+      while building projects with Node.js and Express.
+    </p>
+    <p class="card-text mb-0">
+      ✨ Built with curiosity & coffee
+    </p>
+  </div>
+</div>
+
+  <hr class="my-5">
+
+  <!-- CREATE FORM -->
+  <form action="/create" method="POST">
+    <input
+      type="text"
+      name="title"
+      placeholder="Post Title"
+      class="form-control mb-2"
+      required>
+
+    <textarea
+      name="content"
+      placeholder="Write your post..."
+      class="form-control mb-2"
+      rows="4"
+      required></textarea>
+
+    <button class="btn btn-success">Add Post</button>
+  </form>
+
+</div>
+
+<%- include("partials/footer") %>
